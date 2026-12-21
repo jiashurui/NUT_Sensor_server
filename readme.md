@@ -1,4 +1,6 @@
-# NUT Sensor Server — 深層学習により人間行動認識デモ
+# NUT Sensor Server 
+
+## 紹介--深層学習により人間行動認識デモ
 
 スマートフォンで取得したセンサ時系列データから、人の動作と向きを推定する **人間行動認識（Human Activity Recognition: HAR）** プロジェクトです。
 
@@ -38,27 +40,28 @@ python -m pip install -r requirements.txt
 
 ### 2. 学習済みモデルを確認する
 
+modelフォルダにあるモデルファイルは、真のデータから学習済みのもの、直接に使える。
 ```text
 model/
 ├── Transformer_ACTION.pth
 └── Transformer_DIRECTION.pth
 ```
 
-### 3. 接続先 IP を設定する
+### 3. サーバのIP を設定する
 
 設定ファイル`config.ini`を確認し、 使用する OS のセクションに、 サーバを動かす PC の LAN 内 IP アドレスを設定する。
 
-## 起動方法
+## サーバ起動方法
 
 ```bash
 python run_server.py
 ```
 
+このメッセージが表示されたら、サーバーが正しく起動できました。
 ```text
 Server started at <IP>:8081, waiting for connections...
 ```
-
-このメッセージが表示されたら、スマートフォン側の送信クライアントを設定した IP・ポートに接続します。センサデータの受信後、加速度波形と動作・方向の予測ラベルが表示されます。
+その後、 スマートフォン側の送信クライアントを起動し、センサデータを送信したら、加速度波形と動作・方向の予測が表示されます。
 
 ## モデル学習について
 
@@ -69,8 +72,9 @@ data/dummy_data/
 ├── action.csv                 # 動作ラベル用のデータ（ダミーデータ）
 └── direction_raise_hand.csv   # 方向・挙手ラベル用のデータ（ダミーデータ）
 ```
+（真のトレーニングデータが欲しい方は、ご連絡ください。）
 
-### 新しいモデルをトレーニングする
+### 新しいTransformerモデルをトレーニングする
 ```bash
 python -m train.action.train_transformer_action
 ```
@@ -97,3 +101,4 @@ python -m train.action.train_transformer_action
 ```
 ## 姉妹プロジェクト
 
+see https://github.com/jiashurui/NUT_Sensor
