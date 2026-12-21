@@ -95,3 +95,5 @@ python -m train.action.train_transformer_action
 ├── utils/                         # ツール・設定・描画など
 └── introduce_resource/            # デモ動画資材
 ```
+## 姉妹プロジェクト
+
